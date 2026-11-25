@@ -6,7 +6,7 @@ English | [中文](README.md)
 
 A coffee badge below the composer tells you whether closing the lid is safe:
 
-![The lid keep-awake badge](docs/preview.png)
+![The lid keep-awake badge](docs/preview.svg)
 
 | Badge | Meaning | What to do |
 |---|---|---|

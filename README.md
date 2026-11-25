@@ -6,7 +6,7 @@
 
 输入框下方会有一枚咖啡杯徽章，告诉你现在合盖安不安全：
 
-![合盖保活徽章](docs/preview.png)
+![合盖保活徽章](docs/preview.svg)
 
 | 徽章 | 含义 | 你应该做什么 |
 |---|---|---|
@@ -207,7 +207,7 @@ node test/manifest.test.mjs    # 发布完整性：清单、版本、插件页�
 插件页展示信息来自：
 
 - `locale/zh.json` / `locale/en.json` 的 `meta.title`、`meta.description`、`meta.detail`；
-- `docs/DETAIL.zh.md` / `docs/DETAIL.md`（每个只有一行图片）与 `docs/preview.png`；
+- `docs/DETAIL.zh.md` / `docs/DETAIL.md`（每个只有一行图片）与 `docs/preview.svg`；
 - `icon.svg`（插件图标）。
 
 ## 许可
