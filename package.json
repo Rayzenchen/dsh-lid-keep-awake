@@ -1,0 +1,76 @@
+{
+  "name": "@local/dsh-lid-keep-awake",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Keep the Mac awake with the lid closed (network included) while any DSH agent turn, subagent, workflow, or background job is running; restore normal lid-close sleep when DSH goes idle, with a coffee badge in the DSH UI that shows when closing the lid is safe.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "dsh",
+    "cordis",
+    "macos",
+    "lid",
+    "clamshell",
+    "sleep",
+    "keep-awake",
+    "pmset",
+    "caffeinate",
+    "power-management",
+    "launchd",
+    "web-ui",
+    "plugin"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rayzenchen/dsh-lid-keep-awake.git"
+  },
+  "homepage": "https://github.com/Rayzenchen/dsh-lid-keep-awake#readme",
+  "bugs": {
+    "url": "https://github.com/Rayzenchen/dsh-lid-keep-awake/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.3 <0.4.0",
+    "node": ">=22"
+  },
+  "meta": {
+    "title": "合盖保活",
+    "description": "DSH 上还有任务在跑时，让 Mac 合盖也不休眠、网络不断；全部空闲后自动恢复系统默认的合盖休眠，输入框下方用咖啡杯徽章告诉你现在合盖是否安全。"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "helper/*",
+    "scripts/*",
+    "test/*",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

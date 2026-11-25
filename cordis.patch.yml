@@ -1,0 +1,28 @@
+# Bundle patch for @local/dsh-lid-keep-awake.
+#
+# One Host row, mounted at the profile ROOT. The row's context is untagged, and
+# the scope carrier filter admits untagged listeners to every scope, so the
+# session-scoped `session/event` feed and the agent-scoped `agent/disposed`
+# event reach this plugin. The client half (the coffee badge) is declared by
+# `dsh.client` in package.json; no extra row is needed.
+#
+# Every knob has a default; override here to change one, e.g.:
+#
+#   - id: dsh-lid-keep-awake
+#     name: '@local/dsh-lid-keep-awake'
+#     config:
+#       enabled: true            # master switch
+#       graceSeconds: 30         # keep awake this long after the last activity
+#       minBatteryPercent: 10    # give sleep back on battery at/below this level (0 = never)
+#       maxHoldHours: 12         # continuous-hold ceiling; 0 = no ceiling
+#       reconcileSeconds: 30     # safety re-scan interval (events are the primary signal)
+#       debug: false             # log every evaluation
+#
+# Lid-closed enforcement needs the root watchdog installed once:
+#   node scripts/setup.mjs
+# Without it the plugin falls back to idle-sleep-only and the badge turns orange.
+#
+# The row id must match the plugin's `name` export.
+- insert:
+    - id: dsh-lid-keep-awake
+      name: '@local/dsh-lid-keep-awake'

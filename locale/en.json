@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Lid-closed keep-awake",
+    "description": "Watches all DSH activity in the background: while any session turn, subagent, workflow, background job or manual compaction is running, macOS keeps running with the lid closed and the network stays up, so long work is not interrupted by sleep. Once everything is idle for 30 seconds, the normal lid-close sleep comes back. A coffee badge below the composer shows the state: green \"Lid keep-awake on\" means the hold is verified and closing the lid is safe, grey \"Taking over\" means the watchdog has not engaged yet, and orange \"Lid keep-awake unavailable\" means the one-time privileged helper is missing (run node scripts/setup.mjs once). Disabling the plugin clears the heartbeat immediately and restores normal sleep within 5 seconds.",
+    "detail": "docs/DETAIL.md"
+  }
+}

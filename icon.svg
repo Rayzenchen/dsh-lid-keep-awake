@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Lid-closed keep-awake with coffee">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <path d="M15 41V19a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v22" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+  <path d="M11 45h42" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+  <path d="M25 28h11v4.8a3.2 3.2 0 0 1-3.2 3.2h-4.6A3.2 3.2 0 0 1 25 32.8Z" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M36 29.4h1.4a2.3 2.3 0 0 1 0 4.6H36" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M23.5 38.6h15" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M29 25.5c-1.3-.9 1.3-1.8 0-2.7M32 25.5c1.3-.9-1.3-1.8 0-2.7" fill="none" stroke="#fbbf24" stroke-width="1.9" stroke-linecap="round"/>
+</svg>
