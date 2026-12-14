@@ -57,7 +57,7 @@ This gives crash safety (a killed DSH releases sleep within 45 + 5 seconds), res
 
 ## Install
 
-**Requires** macOS (`pmset` is macOS-only), DeepSeek Harness `0.2.2-rc.3` or newer (declared as `engines.dsh`), and Node.js 22+. The plugin is plain JavaScript with no build step, so installing from git needs no `allowBuilds` permission.
+**Requires** macOS (`pmset` is macOS-only), DeepSeek Harness `0.3.0-rc.2` or newer in the 0.3.x line (declared as `engines.dsh` `^0.3.0-rc.2`), and Node.js 22+. The plugin is plain JavaScript with no build step, so installing from git needs no `allowBuilds` permission.
 
 From GitHub (`v1.0.0` is a tag; omit it to track `main`):
 

@@ -32,7 +32,7 @@
     "url": "https://github.com/Rayzenchen/dsh-lid-keep-awake/issues"
   },
   "engines": {
-    "dsh": ">=0.2.2-rc.3 <0.4.0",
+    "dsh": "^0.3.0-rc.2",
     "node": ">=22"
   },
   "meta": {
