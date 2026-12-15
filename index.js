@@ -66,7 +66,7 @@ import { join } from 'node:path'
 export const name = 'dsh-lid-keep-awake'
 
 /** Bumped with the package version; mirrored into `status.json`. */
-const PLUGIN_VERSION = '1.0.0'
+const PLUGIN_VERSION = '1.0.1'
 
 /** Log prefix, so the Harness log lines are greppable. */
 const LOG = 'lid-keep-awake'
