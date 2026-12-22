@@ -71,12 +71,12 @@
 
 ## 安装
 
-**要求**：macOS（`pmset` 是 macOS 专有）；DeepSeek Harness `0.3.0-rc.2` 或更新的 0.3.x 版本（清单里的 `engines.dsh` 为 `^0.3.0-rc.2`）；Node.js 22 或更新。插件是纯 JavaScript，没有构建步骤，从 git 安装不需要额外的 `allowBuilds` 许可。
+**要求**：macOS（`pmset` 是 macOS 专有）；DeepSeek Harness `0.3.0-rc.4` 或更新的 0.3.x 版本（清单里的 `engines.dsh` 为 `^0.3.0-rc.4`）；Node.js 22 或更新。插件是纯 JavaScript，没有构建步骤，从 git 安装不需要额外的 `allowBuilds` 许可。已按 0.3.0-rc.4 安装包源码复核本插件使用的 Host 服务、事件、Fetch 路由与 Client 槽位，无需改动插件行为。
 
-从 GitHub 安装（`v1.0.1` 是标签，也可以省略跟 `main`）：
+从 GitHub 安装（`v1.0.2` 是标签，也可以省略跟 `main`）：
 
 ```sh
-dsh plugin --profile <profile> add github:Rayzenchen/dsh-lid-keep-awake#v1.0.1
+dsh plugin --profile <profile> add github:Rayzenchen/dsh-lid-keep-awake#v1.0.2
 ```
 
 从本地目录安装：
@@ -143,8 +143,8 @@ node scripts/setup.mjs --status
 输出示例：
 
 ```
-plugin:       1.0.1
-helper:       installed (v1.0.1)
+plugin:       1.0.2
+helper:       installed (v1.0.2)
 daemon:       loaded
 SleepDisabled: 1 (lid-close sleep disabled)
 heartbeat:    1795621336 (until 2026-11-25 15:42:16Z, fresh)

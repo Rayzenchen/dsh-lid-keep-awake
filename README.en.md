@@ -57,12 +57,12 @@ This gives crash safety (a killed DSH releases sleep within 45 + 5 seconds), res
 
 ## Install
 
-**Requires** macOS (`pmset` is macOS-only), DeepSeek Harness `0.3.0-rc.2` or newer in the 0.3.x line (declared as `engines.dsh` `^0.3.0-rc.2`), and Node.js 22+. The plugin is plain JavaScript with no build step, so installing from git needs no `allowBuilds` permission.
+**Requires** macOS (`pmset` is macOS-only), DeepSeek Harness `0.3.0-rc.4` or newer in the 0.3.x line (declared as `engines.dsh` `^0.3.0-rc.4`), and Node.js 22+. The plugin is plain JavaScript with no build step, so installing from git needs no `allowBuilds` permission. The Host services, events, Fetch route and Client slot this plugin uses were re-checked against the installed 0.3.0-rc.4 source; the plugin needs no behaviour change.
 
-From GitHub (`v1.0.1` is a tag; omit it to track `main`):
+From GitHub (`v1.0.2` is a tag; omit it to track `main`):
 
 ```sh
-dsh plugin --profile <profile> add github:Rayzenchen/dsh-lid-keep-awake#v1.0.1
+dsh plugin --profile <profile> add github:Rayzenchen/dsh-lid-keep-awake#v1.0.2
 ```
 
 From a local checkout:

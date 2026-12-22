@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-lid-keep-awake",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -32,7 +32,7 @@
     "url": "https://github.com/Rayzenchen/dsh-lid-keep-awake/issues"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.2",
+    "dsh": "^0.3.0-rc.4",
     "node": ">=22"
   },
   "meta": {
