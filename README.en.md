@@ -21,7 +21,7 @@ A coffee badge below the composer tells you whether closing the lid is safe:
 
 Any of these counts as “busy”:
 
-- a session turn (main session, subagents, Agent Teams members, agents inside a workflow);
+- a session turn (main session, subagents, Agent Teams members);
 - background jobs (`run_in_background` commands, background subagents);
 - a manual `/compact`, which runs in the `maintenance` phase and has no ordinary turn, so its bracket events are tracked separately.
 
@@ -57,12 +57,14 @@ This gives crash safety (a killed DSH releases sleep within 45 + 5 seconds), res
 
 ## Install
 
-**Requires** macOS (`pmset` is macOS-only), DeepSeek Harness `0.3.0-rc.4` or newer in the 0.3.x line (declared as `engines.dsh` `^0.3.0-rc.4`), and Node.js 22+. The plugin is plain JavaScript with no build step, so installing from git needs no `allowBuilds` permission. The Host services, events, Fetch route and Client slot this plugin uses were re-checked against the installed 0.3.0-rc.4 source; the plugin needs no behaviour change.
+**Requires** macOS (`pmset` is macOS-only), DeepSeek Harness `0.4.1-alpha.1` or newer in the 0.4.x line (declared as `engines.dsh` `^0.4.1-alpha.1`), and Node.js 22+. The plugin is plain JavaScript with no build step, so installing from git needs no `allowBuilds` permission.
 
-From GitHub (`v1.0.2` is a tag; omit it to track `main`):
+Re-checked and adapted against the installed 0.4.1-alpha.1 source: foreground shell commands are registered as attached jobs covered by their owning Agent turn, so they no longer count as background jobs until detached; the job listener ignores high-frequency `output`/`progress` events and re-scans on `registered`/`detached`/`stopping`/`settled`/`removed`. Removed workflow event listeners for events that no longer exist since 0.3; the Client now waits for the locale service before registering copy and rendering the badge.
+
+From GitHub (`v1.0.3` is a tag; omit it to track `main`):
 
 ```sh
-dsh plugin --profile <profile> add github:Rayzenchen/dsh-lid-keep-awake#v1.0.2
+dsh plugin --profile <profile> add github:Rayzenchen/dsh-lid-keep-awake#v1.0.3
 ```
 
 From a local checkout:
@@ -144,6 +146,7 @@ dsh plugin --profile <profile> remove @local/dsh-lid-keep-awake
 
 ```sh
 node test/mock.test.mjs        # host logic: activity, stale turns, heartbeat contract
+node test/client.test.mjs      # client contract: module loader, locale, composer dock slot, theme variables
 sh test/watchdog.test.sh       # watchdog logic: release, forced sleep, lid-open no-sleep
 node test/manifest.test.mjs    # release integrity: manifest, versions, plugin-page metadata
 ```

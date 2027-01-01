@@ -21,7 +21,7 @@
 
 插件盯着 DSH 的全部活动，任意一项在跑就算「忙」：
 
-- 会话回合（主会话、子智能体、Agent Teams 成员、workflow 里的 agent）；
+- 会话回合（主会话、子智能体、Agent Teams 成员）；
 - 后台任务（`run_in_background` 的命令、后台子智能体）；
 - 手动 `/compact`（跑在 `maintenance` 阶段，没有普通回合，插件单独盯它的括号事件）。
 
@@ -71,12 +71,14 @@
 
 ## 安装
 
-**要求**：macOS（`pmset` 是 macOS 专有）；DeepSeek Harness `0.3.0-rc.4` 或更新的 0.3.x 版本（清单里的 `engines.dsh` 为 `^0.3.0-rc.4`）；Node.js 22 或更新。插件是纯 JavaScript，没有构建步骤，从 git 安装不需要额外的 `allowBuilds` 许可。已按 0.3.0-rc.4 安装包源码复核本插件使用的 Host 服务、事件、Fetch 路由与 Client 槽位，无需改动插件行为。
+**要求**：macOS（`pmset` 是 macOS 专有）；DeepSeek Harness `0.4.1-alpha.1` 或更新的 0.4.x 版本（清单里的 `engines.dsh` 为 `^0.4.1-alpha.1`）；Node.js 22 或更新。插件是纯 JavaScript，没有构建步骤，从 git 安装不需要额外的 `allowBuilds` 许可。
 
-从 GitHub 安装（`v1.0.2` 是标签，也可以省略跟 `main`）：
+已按 0.4.1-alpha.1 安装包源码核对并适配：前台 shell 命令注册的 attached 任务已由所属 Agent 回合覆盖，不再计入后台任务，只有 detach 晋升为后台任务后才计入；job 监听忽略高频的 `output`/`progress`，改为在 `registered`/`detached`/`stopping`/`settled`/`removed` 时重扫。已移除 0.3 起便不存在的 workflow 事件监听；Client 在 locale 服务就绪后才注册文案与渲染徽章。
+
+从 GitHub 安装（`v1.0.3` 是标签，也可以省略跟 `main`）：
 
 ```sh
-dsh plugin --profile <profile> add github:Rayzenchen/dsh-lid-keep-awake#v1.0.2
+dsh plugin --profile <profile> add github:Rayzenchen/dsh-lid-keep-awake#v1.0.3
 ```
 
 从本地目录安装：
@@ -143,8 +145,8 @@ node scripts/setup.mjs --status
 输出示例：
 
 ```
-plugin:       1.0.2
-helper:       installed (v1.0.2)
+plugin:       1.0.3
+helper:       installed (v1.0.3)
 daemon:       loaded
 SleepDisabled: 1 (lid-close sleep disabled)
 heartbeat:    1795621336 (until 2026-11-25 15:42:16Z, fresh)
@@ -200,6 +202,7 @@ dsh plugin --profile <profile> remove @local/dsh-lid-keep-awake
 
 ```sh
 node test/mock.test.mjs        # 宿主逻辑：活动检测、僵尸回合、心跳契约
+node test/client.test.mjs      # 客户端契约：模块装载、locale、composer dock 槽位、主题变量
 sh test/watchdog.test.sh       # 守护进程逻辑：释放、主动入睡、开盖不睡（dry-run，不碰真实 pmset）
 node test/manifest.test.mjs    # 发布完整性：清单、版本、插件页标题/描述/详情图/图标
 ```

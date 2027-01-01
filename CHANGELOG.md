@@ -1,5 +1,9 @@
 # 更新记录
 
+## 1.0.3 — 2027-01-01
+
+适配 DeepSeek Harness `0.4.1-alpha.1`：`engines.dsh` 更新为 `^0.4.1-alpha.1`；前台 shell 命令的 attached 任务不再误计入后台任务（detach 晋升后才计入），job 监听忽略 output/progress 高频事件并处理 `detached`；移除已不存在的 workflow 事件监听；Client 明确注入 `locale` 并在就绪后注册词典。新增客户端契约测试与 0.4.1 job 夹具。
+
 ## 1.0.2 — 2026-12-22
 
 适配 DeepSeek Harness `0.3.0-rc.4`：将 `engines.dsh` 更新为 `^0.3.0-rc.4` 并同步兼容性文档；已按 rc.4 安装包源码核对本插件使用的 Host 服务、事件、Fetch 路由与 Client 槽位，无需改动插件行为。

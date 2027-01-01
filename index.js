@@ -1,9 +1,9 @@
 /**
  * Host half of `@local/dsh-lid-keep-awake`.
  *
- * Purpose: while any DSH work is running — a root agent turn, a subagent, a
- * workflow run, a background job, or a manual compaction — keep macOS from
- * sleeping *including while the lid is closed*, so a long run is not
+ * Purpose: while any DSH work is running — a root agent turn, a subagent, an
+ * Agent Teams member, a background job, or a manual compaction — keep macOS
+ * from sleeping *including while the lid is closed*, so a long run is not
  * interrupted and the network stays up. When DSH goes idle, normal lid-close
  * sleep comes back.
  *
@@ -38,12 +38,20 @@
  *
  * ## What counts as "running"
  *
- *  - a live session with an open turn (`agents.turnBoundaryOf(session)`);
+ *  - a live session with an open turn (`agents.turnBoundaryOf(session)`); this
+ *    includes subagents and Agent Teams members, which are Agents too;
  *  - a live background job in `running`/`stopping` state (`jobs.list`);
  *  - an open manual-compaction bracket (`compaction/start` … `compaction/end`),
  *    which runs in the `maintenance` phase and therefore has no open turn;
- *  - a recently seen workflow/subagent lifecycle event (kept awake through the
- *    short gaps between a workflow's `agent()` calls).
+ *  - a recently seen `subagent/start` … `subagent/end` lifecycle event (kept
+ *    awake through the short gaps between delegated runs).
+ *
+ * DSH 0.4 registers a foreground shell call as an *attached* job
+ * (`job.attached === true`) so a timeout can promote it to the background
+ * roster through `jobs.detach()`. An attached job is not a background job: its
+ * work is already covered by the owning agent's open turn, and its `output`
+ * events only advance the ring. Only jobs without `attached` count here; once
+ * `detached` clears the flag, the promoted job is counted.
  *
  * Events are the primary signal; a periodic re-scan covers plugin reloads,
  * missed transitions, and jobs whose events raced this plugin's startup.
@@ -66,7 +74,7 @@ import { join } from 'node:path'
 export const name = 'dsh-lid-keep-awake'
 
 /** Bumped with the package version; mirrored into `status.json`. */
-const PLUGIN_VERSION = '1.0.2'
+const PLUGIN_VERSION = '1.0.3'
 
 /** Log prefix, so the Harness log lines are greppable. */
 const LOG = 'lid-keep-awake'
@@ -477,6 +485,10 @@ export function apply(ctx, config) {
         }
         for (const job of list) {
           if (job == null) continue
+          // DSH 0.4.x foreground shell calls are attached jobs and stay out of
+          // the background roster until `jobs.detach()` promotes them. Their
+          // owning agent turn is counted above, so do not count them here.
+          if (job.attached === true) continue
           if (job.status !== 'running' && job.status !== 'stopping') continue
           if (job.id != null) nextJobs.add(String(job.id))
         }
@@ -839,40 +851,33 @@ export function apply(ctx, config) {
     scheduleTick()
   })
 
-  // Subagents and workflow runs are covered by their own session turns, but
-  // their lifecycle events also bridge the short gaps inside a workflow script
-  // and make the UI feel immediate.
-  const bumpActivity = () => {
-    lastActivityAt = Date.now()
-    scheduleTick()
-  }
+  // Subagents are covered by their own session turns, but their lifecycle
+  // events also bridge the short gaps between delegated runs and make the UI
+  // feel immediate. DSH 0.3.0-rc.3 removed the workflow tool and its
+  // `workflow/*` events, so only the subagent pair remains; the agents a
+  // workflow used to start are counted through their own turns.
   const bumpAndRescan = () => {
     lastActivityAt = Date.now()
     rescan()
     scheduleTick()
   }
-  for (const event of [
-    'subagent/start',
-    'subagent/end',
-    'workflow/start',
-    'workflow/agent-start',
-    'workflow/agent-end',
-    'workflow/end',
-  ]) {
+  for (const event of ['subagent/start', 'subagent/end']) {
     ctx.on(event, bumpAndRescan)
-  }
-  // Narration lines can fire hundreds of times per run; they only prove
-  // activity, so they never trigger the authoritative walk.
-  for (const event of ['workflow/phase', 'workflow/log']) {
-    ctx.on(event, bumpActivity)
   }
 
   // Background jobs: `jobs.list` is the authority for the current set, and the
-  // job event feed tells us when that set is likely to have changed.
+  // job event feed tells us when that set may have changed. `output` and
+  // `progress` only advance a running job's ring or line; they are not roster
+  // changes. DSH 0.4.x foreground commands emit both while still attached, and
+  // attached commits stay out of the background roster. `detached` and the
+  // other lifecycle events (`registered`, `stopping`, `settled`, `removed`) do
+  // refresh the authoritative scan.
   ctx.effect(() => {
     const jobs = ctx.get('jobs')
     if (typeof jobs?.events?.subscribe !== 'function') return
-    return jobs.events.subscribe({ owners: 'all' }, () => {
+    return jobs.events.subscribe({ owners: 'all' }, (event) => {
+      if (event?.type === 'output' || event?.type === 'progress') return
+      if (event?.job?.attached === true) return
       rescan()
       scheduleTick()
     })

@@ -60,7 +60,12 @@ window.__ModuleLoader__.load({
       return dict[key] ?? key
     }
 
-    /** Resolve the shared translator once, or fall back to a local table. */
+    /**
+     * Resolve the shared translator once, or fall back to a local table. The
+     * plugin injects `locale`, so the service is active before apply and its
+     * async initialization cannot race the badge; the fallback stays for a
+     * composition that calls this factory directly.
+     */
     function translateFor(ctx) {
       const locale = typeof ctx.get === 'function' ? ctx.get('locale') : undefined
       if (locale === undefined || typeof locale.register !== 'function') return fallbackTranslate
@@ -239,7 +244,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots'],
+      inject: ['slots', 'locale'],
       apply(ctx) {
         const t = translateFor(ctx)
         const Indicator = createIndicator(t)

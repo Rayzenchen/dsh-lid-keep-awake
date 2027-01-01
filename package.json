@@ -1,10 +1,10 @@
 {
   "name": "@local/dsh-lid-keep-awake",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Keep the Mac awake with the lid closed (network included) while any DSH agent turn, subagent, workflow, or background job is running; restore normal lid-close sleep when DSH goes idle, with a coffee badge in the DSH UI that shows when closing the lid is safe.",
+  "description": "Keep the Mac awake with the lid closed (network included) while any DSH agent turn, subagent, or background job is running; restore normal lid-close sleep when DSH goes idle, with a coffee badge in the DSH UI that shows when closing the lid is safe.",
   "keywords": [
     "dsh-plugin",
     "deepseek-harness",
@@ -32,7 +32,7 @@
     "url": "https://github.com/Rayzenchen/dsh-lid-keep-awake/issues"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.4",
+    "dsh": "^0.4.1-alpha.1",
     "node": ">=22"
   },
   "meta": {
